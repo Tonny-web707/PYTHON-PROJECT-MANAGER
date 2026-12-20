@@ -38,17 +38,11 @@ class ProjectManager:
         """Return all registered users."""
         return self.data["users"]
 
+    
     def add_project(self, user_id, title, description, due_date):
         """Create a project for a particular user."""
 
-        user = next(
-            (u for u in self.data["users"]
-             if u["user_id"] == user_id),
-            None
-        )
-
-        if user is None:
-            raise ValueError("User not found.")
+        user = self.get_user(user_id)
 
         project_id = len(self.data["projects"]) + 1
 
@@ -65,10 +59,17 @@ class ProjectManager:
             "tasks": project.tasks
         })
 
-        user["projects"].append(project_id)
+        user.add_project(project_id)
+
+        user_record = next(
+            u for u in self.data["users"]
+            if u["user_id"] == user_id
+        )
+        user_record["projects"] = user.projects
 
         self.save()
         return project
+
 
     def list_projects(self):
         """Return all projects."""
@@ -82,17 +83,11 @@ class ProjectManager:
             if project["owner_id"] == user_id
         ]
 
+   
     def add_task(self, project_id, title):
         """Create a task under an existing project."""
 
-        project = next(
-            (p for p in self.data["projects"]
-             if p["project_id"] == project_id),
-            None
-        )
-
-        if project is None:
-            raise ValueError("Project not found.")
+        project = self.get_project(project_id)
 
         task_id = len(self.data["tasks"]) + 1
 
@@ -106,7 +101,13 @@ class ProjectManager:
             "assigned_to": task.assigned_to
         })
 
-        project["tasks"].append(task_id)
+        project.add_task(task_id)
+
+        project_record = next(
+            p for p in self.data["projects"]
+            if p["project_id"] == project_id
+        )
+        project_record["tasks"] = project.tasks
 
         self.save()
         return task
@@ -119,82 +120,133 @@ class ProjectManager:
             if task["project_id"] == project_id
         ]
 
+    
     def assign_task(self, task_id, user_id):
         """Assign a user as a task contributor."""
 
-        task = next(
+        task_data = next(
             (t for t in self.data["tasks"]
              if t["task_id"] == task_id),
             None
         )
 
-        user = next(
-            (u for u in self.data["users"]
-             if u["user_id"] == user_id),
-            None
+        if task_data is None:
+            raise ValueError("Task not found.")
+
+        user_exists = any(
+            u["user_id"] == user_id
+            for u in self.data["users"]
         )
 
-        if task is None or user is None:
-            raise ValueError("Task or user not found.")
+        if not user_exists:
+            raise ValueError("User not found.")
 
-        task["assigned_to"] = list(set(
-            task["assigned_to"] + [user_id]
-        ))
+        task = Task.from_dict(task_data)
+        task.assign_user(user_id)
+
+        task_data["assigned_to"] = task.assigned_to
 
         self.save()
 
+
+    
     def complete_task(self, task_id):
         """Mark a task as completed."""
 
-        task = next(
+        task_data = next(
             (t for t in self.data["tasks"]
              if t["task_id"] == task_id),
             None
         )
 
-        if task is None:
+        if task_data is None:
             raise ValueError("Task not found.")
 
-        task["status"] = "Completed"
+        task = Task.from_dict(task_data)
+        task.complete()
+
+        task_data["status"] = task.status
+
         self.save()
 
+    
     def update_project(self, project_id, title=None,
                        description=None, due_date=None):
         """Update project information."""
 
-        project = next(
+        project_data = next(
             (p for p in self.data["projects"]
              if p["project_id"] == project_id),
             None
         )
 
-        if project is None:
+        if project_data is None:
             raise ValueError("Project not found.")
 
+        project = Project.from_dict(project_data)
+
         if title is not None:
-            project["title"] = title
+            project.title = title
 
         if description is not None:
-            project["description"] = description
+            project.description = description
 
         if due_date is not None:
-            project["due_date"] = due_date
+            project.due_date = due_date
+
+        project_data["title"] = project.title
+        project_data["description"] = project.description
+        project_data["due_date"] = project.due_date
 
         self.save()
+
+   
 
     def update_task(self, task_id, title=None):
         """Update an existing task."""
 
-        task = next(
+        task_data = next(
             (t for t in self.data["tasks"]
              if t["task_id"] == task_id),
             None
         )
 
-        if task is None:
+        if task_data is None:
             raise ValueError("Task not found.")
 
+        task = Task.from_dict(task_data)
+
         if title is not None:
-            task["title"] = title
+            task.title = title
+
+        task_data["title"] = task.title
 
         self.save()
+
+    
+    def get_user(self, user_id):
+        """Retrieve a user as a User object."""
+        user_data = next(
+            (u for u in self.data["users"]
+             if u["user_id"] == user_id),
+            None
+        )
+
+        if user_data is None:
+            raise ValueError("User not found.")
+
+        return User.from_dict(user_data)
+
+    
+    def get_project(self, project_id):
+        """Retrieve a project as a Project object."""
+        project_data = next(
+            (p for p in self.data["projects"]
+             if p["project_id"] == project_id),
+            None
+        )
+
+        if project_data is None:
+            raise ValueError("Project not found.")
+
+        return Project.from_dict(project_data)

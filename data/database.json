@@ -38,13 +38,14 @@
     "projects": [
         {
             "project_id": 1,
-            "title": "exelled CLI Tool",
-            "description": "Python management system",
+            "title": "Advanced Python CLI Management Tool",
+            "description": "Finished  Python project management application with users, projects and tasks",
             "due_date": "2027-01-30",
             "owner_id": 1,
             "tasks": [
                 1,
-                2
+                2,
+                3
             ]
         },
         {
@@ -68,10 +69,20 @@
         },
         {
             "task_id": 2,
-            "title": "Finished  advanced CLI",
+            "title": "Complete Advanced CLI Development",
             "project_id": 1,
             "status": "Pending",
             "assigned_to": []
+        },
+        {
+            "task_id": 3,
+            "title": "Test CLI application",
+            "project_id": 1,
+            "status": "Completed",
+            "assigned_to": [
+                3,
+                4
+            ]
         }
     ]
 }
