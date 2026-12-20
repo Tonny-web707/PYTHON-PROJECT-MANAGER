@@ -1,0 +1,71 @@
+{
+    "users": [
+        {
+            "user_id": 1,
+            "name": "Kellan",
+            "email": "alex@gmail.com",
+            "projects": [
+                1
+            ]
+        },
+        {
+            "user_id": 2,
+            "name": "Luie",
+            "email": "brian@gmail.com",
+            "projects": [
+                2
+            ]
+        },
+        {
+            "user_id": 3,
+            "name": "Kellan",
+            "email": "Kellan@gmail.com",
+            "projects": []
+        },
+        {
+            "user_id": 4,
+            "name": "Luie",
+            "email": "luie@gmail.com",
+            "projects": []
+        }
+    ],
+    "projects": [
+        {
+            "project_id": 1,
+            "title": "exelled CLI Tool",
+            "description": "Python management system",
+            "due_date": "2027-01-30",
+            "owner_id": 1,
+            "tasks": [
+                1,
+                2
+            ]
+        },
+        {
+            "project_id": 2,
+            "title": "School Website",
+            "description": "Develop school website",
+            "due_date": "2027-02-15",
+            "owner_id": 2,
+            "tasks": []
+        }
+    ],
+    "tasks": [
+        {
+            "task_id": 1,
+            "title": "Build database",
+            "project_id": 1,
+            "status": "Completed",
+            "assigned_to": [
+                2
+            ]
+        },
+        {
+            "task_id": 2,
+            "title": "Finished  advanced CLI",
+            "project_id": 1,
+            "status": "Pending",
+            "assigned_to": []
+        }
+    ]
+}
