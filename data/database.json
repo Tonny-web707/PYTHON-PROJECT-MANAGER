@@ -2,16 +2,16 @@
     "users": [
         {
             "user_id": 1,
-            "name": "Kellan",
-            "email": "alex@gmail.com",
+            "name": "Akinyi",
+            "email": "akinyi@gmail.com",
             "projects": [
                 1
             ]
         },
         {
             "user_id": 2,
-            "name": "Luie",
-            "email": "brian@gmail.com",
+            "name": "Mercy",
+            "email": "mercy@gmail.com",
             "projects": [
                 2
             ]
@@ -26,6 +26,12 @@
             "user_id": 4,
             "name": "Luie",
             "email": "luie@gmail.com",
+            "projects": []
+        },
+        {
+            "user_id": 5,
+            "name": "Antony Ndegwa",
+            "email": "antony@gmail.com",
             "projects": []
         }
     ],
